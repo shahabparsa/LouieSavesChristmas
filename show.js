@@ -1,4 +1,20 @@
 const ui=id=>document.getElementById(id)
+// Match the page edges to the active artwork, including when the toolbar moves.
+function tintEdges(){
+ const [sky,floor]=ui('boxingRing')?['#100b1b','#160c20']:
+   !ui('comic').hidden?['#261b37','#10122e']:
+   !ui('finale').hidden?['#01092c',ui('wish').hidden?'#734128':'#130d2a']:
+   !ui('title').hidden?['#0b0d49','#140e29']:['#c483e7','#18392a']
+ const root=document.documentElement.style
+ root.setProperty('--sky-edge',sky)
+ root.setProperty('--floor-edge',floor)
+ document.querySelector('meta[name="theme-color"]').content=sky
+}
+const edgeObserver=new MutationObserver(tintEdges)
+edgeObserver.observe(document.querySelector('main'),{childList:true})
+for(const id of ['title','comic','finale','wish']){
+ edgeObserver.observe(ui(id),{attributeFilter:['hidden']})
+}
 const track=ui('music')
 let context,muted=false,started=false,inArena=false
 let difficulty='easy'

@@ -14,7 +14,7 @@
 }
 @keyframes ar-fade { from{opacity:1} to{opacity:0} }
 #boxingRing .ar-banner {
-  position:absolute;top:4%;width:90%;left:5%;z-index:2;
+  position:absolute;top:max(4%,var(--top));width:90%;left:5%;z-index:2;
   text-shadow:0 .6cqw #5c1326, 0 0 3cqw #371728;
 }
 #boxingRing .ar-banner small {
@@ -56,7 +56,7 @@
   bottom:calc(48% + 30cqw);left:50%;translate:-50%;padding:2.55cqw 4.25cqw;
   width:max-content;max-width:60%;font-size:4.7cqw;
 }
-#boxingRing .ar-panel {position:absolute;bottom:max(2.8%,env(safe-area-inset-bottom));width:100%}
+#boxingRing .ar-panel {position:absolute;bottom:max(2.8%,var(--base));width:100%}
 #arenaTrack {
   position:relative;margin:0 auto 2.6cqw;width:82%;height:5.1cqw;border-radius:4cqw;
   background:#301a2a;box-shadow:0 0 0 .65cqw #ffe6a9,0 .9cqw 2.3cqw #100923;

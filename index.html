@@ -3,7 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#171331">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d49">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Louie">
+  <style>html{background-color:#0b0d49;color-scheme:dark}</style>
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="manifest" href="game.webmanifest">
+  <script>
+    // Upgrade bare-domain visits only if the browser accepts the secure game.
+    // Never interrupt a player who has already tapped a control.
+    if (location.protocol === 'http:' && /^(www\.)?louiesaveschristmas\.com$/.test(location.host)) {
+      const secure = new URL(location.href)
+      secure.protocol = 'https:'
+      secure.hostname = 'louiesaveschristmas.com'
+      const check = new AbortController()
+      const stop = () => check.abort()
+      const timeout = setTimeout(stop, 3500)
+      addEventListener('pointerdown', stop, {once:true, capture:true})
+      addEventListener('keydown', stop, {once:true, capture:true})
+      fetch(secure.origin + '/', {credentials:'omit', redirect:'error', cache:'no-store', signal:check.signal})
+        .then(response => response.ok ? response.text() : '')
+        .then(html => {
+          if (!check.signal.aborted && html.includes('<title>Louie Saves Christmas</title>')) {
+            location.replace(secure.href)
+          }
+        })
+        .catch(() => { /* Keep the current page if HTTPS is unavailable. */ })
+        .finally(() => {
+          clearTimeout(timeout)
+          removeEventListener('pointerdown', stop, true)
+          removeEventListener('keydown', stop, true)
+        })
+    }
+  </script>
   <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
   <title>Louie Saves Christmas</title>
   <meta name="description" content="Five missing gifts. One very good dog. Join Louie on a Christmas adventure through Santa Barbara.">
@@ -22,9 +58,9 @@
   <link rel="preload" as="image" href="page2.webp">
   <link rel="preload" as="image" href="page3.webp">
   <link rel="preload" as="image" href="pier.webp" fetchpriority="low">
-  <link rel="stylesheet" href="show.css">
+  <link rel="stylesheet" href="show.css?v=20261229">
   <link rel="stylesheet" href="stage.css">
-  <link rel="stylesheet" href="arena.css">
+  <link rel="stylesheet" href="arena.css?v=20261229">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -117,7 +153,7 @@
 <script src="motion.js"></script>
 <script src="arena.js"></script>
 <script src="story.js"></script>
-<script src="show.js"></script>
+<script src="show.js?v=20261229"></script>
 <script src="cat.js"></script>
 <script src="course.js"></script>
 <script src="comic.js"></script>

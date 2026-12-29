@@ -2,6 +2,13 @@
 @font-face{font-family:Comic;src:url(fonts/comic-neue.woff2) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:Caveat;src:url(fonts/caveat.woff2) format('woff2');font-weight:600;font-display:swap}
 :root{
+  --sky-edge:#0b0d49;
+  --floor-edge:#140e29;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  background:var(--sky-edge);
+  color-scheme:dark;
+  -webkit-text-size-adjust:100%;
   --round:Baloo,ui-rounded,system-ui,sans-serif;
   --ink:Comic,'Comic Sans MS',sans-serif;
   --pen:Caveat,cursive;
@@ -10,17 +17,28 @@
   --pine:#164739;
   --berry:#a81832;
 }
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 *{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 body{
-  margin:0;height:100dvh;display:grid;place-items:center;color:var(--cream);
+  margin:0;height:100dvh;display:grid;place-items:center;color:var(--cream);isolation:isolate;
   background:radial-gradient(ellipse at 50% 64%,#512c46,#1c1c36 55%,#0f1026);
   font:800 16px/1 var(--round);
 }
 main{
   position:relative;isolation:isolate;overflow:hidden;width:min(100vw,62dvh);height:min(100dvh,230vw);
   container-type:size;background:#121133;box-shadow:0 0 18vh #09061599;
-  --top:max(2.8cqh,env(safe-area-inset-top));
-  --base:max(1.65cqh,env(safe-area-inset-bottom));
+  --top:max(2.8cqh,calc(var(--safe-top) + 4px));
+  --base:max(1.65cqh,var(--safe-bottom));
+}
+/* Paint beyond the changing visual viewport, including the area sampled by
+   translucent browser controls. Interactive content stays in the visible area. */
+@media (max-width:600px) and (orientation:portrait){
+  body{background:var(--floor-edge)}
+  body::before{
+    content:"";position:fixed;inset:-100vh 0;z-index:-1;pointer-events:none;
+    background:linear-gradient(var(--sky-edge) 45%,var(--floor-edge) 55%);
+  }
+  main{height:100%;width:min(100%,70dvh);box-shadow:none}
 }
 section{position:absolute;inset:0}
 [hidden]{display:none!important}
@@ -68,7 +86,7 @@ button:active{scale:.95;filter:brightness(1.12)}
   content:'';position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(transparent 70%,#1c0f32a3 83%,#100e29e6);
 }
-h1{position:absolute;inset:max(2.7%,env(safe-area-inset-top)) 4% auto;height:26%;animation:unbox .72s cubic-bezier(.2,.84,.38,1.25)}
+h1{position:absolute;inset:max(2.7%,var(--safe-top)) 4% auto;height:min(26%,calc(30% - var(--safe-top)));animation:unbox .72s cubic-bezier(.2,.84,.38,1.25)}
 h1 img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1.25cqw .8cqw #250d32aa)}
 @keyframes unbox{from{opacity:0;transform:translateY(-4%) scale(.8) rotate(-3deg)}}
 .glints svg{
@@ -76,7 +94,7 @@ h1 img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1.25cqw .8
   animation:twinkle 2.65s ease-in-out infinite;
 }
 @keyframes twinkle{0%,75%,100%{opacity:.05;transform:scale(.3) rotate(-10deg)}35%{opacity:1;transform:scale(1) rotate(20deg)}}
-.invitation{position:absolute;bottom:calc(var(--base) + 5.5cqh);width:100%;display:grid;justify-items:center;gap:1.5cqh}
+.invitation{position:absolute;bottom:max(calc(var(--base) + 5.5cqh),calc(var(--safe-bottom) + 4.9cqh + 12px));width:100%;display:grid;justify-items:center;gap:1.5cqh}
 #difficulty{
   display:grid;grid-template-columns:1fr 1fr;padding:.8cqw;
   background:#1d1237e8;border:.4cqw solid #ffce83;border-radius:9cqw;
@@ -102,7 +120,7 @@ h1 img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1.25cqw .8
 }
 #begin svg{rotate:-17deg;width:1.1em;height:1.1em}
 #title:not([hidden]) ~ #sound{
-  top:auto;bottom:max(0px,calc(var(--base) - .65cqh));left:50%;translate:-50%;
+  top:auto;bottom:max(var(--safe-bottom),calc(var(--base) - .65cqh));left:50%;translate:-50%;
   width:auto;aspect-ratio:auto;border:0;background:none;box-shadow:none;border-radius:20px;
   height:4.9cqh;min-height:34px;color:#fff0d8;font-size:3.85cqw;gap:1.4cqw;padding:0 2.5cqw;
 }
@@ -114,7 +132,7 @@ h1 img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1.25cqw .8
 /* The art sits on a full, unmasked page so it can turn immediately. */
 #comic{
   display:grid;grid-template-rows:1fr min(74cqh,142.5cqw) 1fr;place-items:center;z-index:10;
-  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
+  padding-top:var(--safe-top);padding-bottom:var(--safe-bottom);
   background:url(felt.svg),radial-gradient(ellipse at 60% 34%,#513451,#211932 66%,#10122e);
   background-blend-mode:soft-light,normal;
 }
