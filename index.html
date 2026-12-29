@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171331">
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <title>Louie Saves Christmas</title>
+  <meta name="description" content="Five missing gifts. One very good dog. Join Louie on a Christmas adventure through Santa Barbara.">
+  <meta property="og:title" content="Louie Saves Christmas">
+  <meta property="og:description" content="Five missing gifts. One very good dog. Tap to play!">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://shahabparsa.github.io/louiesaveschristmas/cover.webp">
+  <meta property="og:image:alt" content="Louie in his red bandana chasing a Christmas present through Santa Barbara.">
+  <link rel="preload" as="image" href="cover.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="logo.webp" fetchpriority="high">
+  <link rel="preload" as="font" href="fonts/baloo-2.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="fonts/comic-neue.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="page1.webp">
+  <link rel="preload" as="image" href="page2.webp">
+  <link rel="preload" as="image" href="page3.webp">
+  <link rel="preload" as="image" href="pier.webp" fetchpriority="low">
+  <link rel="stylesheet" href="show.css">
+  <link rel="stylesheet" href="stage.css">
+  <link rel="stylesheet" href="arena.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="print" viewBox="0 0 100 100"><ellipse cx="16" cy="40" rx="10" ry="15" transform="rotate(-24 16 40)"/><ellipse cx="38" cy="23" rx="10" ry="15"/><ellipse cx="63" cy="23" rx="10" ry="15"/><ellipse cx="85" cy="40" rx="10" ry="15" transform="rotate(24 85 40)"/><path d="M50 44C32 44 9 76 20 87Q26 95 42 89Q50 85 58 89Q74 95 81 87C92 75 68 44 50 44"/></symbol>
+  <symbol id="musicIcon" viewBox="0 0 24 24"><path d="M8 6L20 3V16M8 6V18M8 10L20 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="5.2" cy="18" rx="4.1" ry="3.3" transform="rotate(-18 5 18)"/><ellipse cx="17.2" cy="16" rx="4.1" ry="3.3" transform="rotate(-18 17 16)"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M8 4L16 12L8 20" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="place" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 23C9 20 3 14 3 10a9 9 0 1 1 18 0c0 4-6 10-9 13ZM12 6a3.6 3.6 0 1 0 .001 7.2A3.6 3.6 0 1 0 12 6Z"/></symbol>
+  <symbol id="envelope" viewBox="0 0 28 24"><rect x="1" y="3" width="26" height="19" rx="3"/><path d="M2 5l12 9L26 5" fill="none" stroke="#a52a38" stroke-width="1.9"/><path d="M14 10C8 4 4 12 14 18C24 12 20 4 14 10Z" fill="#bf193a" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5"/></symbol>
+  <symbol id="photoIcon" viewBox="0 0 26 24"><path d="M1 5h6l2-3h8l2 3h6v17H1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="13" cy="13" r="5.4" fill="#a52a38"/></symbol>
+  <symbol id="sparkle" viewBox="0 0 24 24"><path d="M12 0C13.6 9 15 10 23 12 15 14 13.6 15 12 24 10.4 15 9 14 1 12 9 10 10.4 9 12 0"/></symbol>
+</svg>
+<main>
+  <section id="title">
+    <h1><img src="logo.webp" alt="Louie Saves Christmas" fetchpriority="high"></h1>
+    <div class="glints" aria-hidden="true"></div>
+    <div class="invitation">
+      <div id="difficulty" role="radiogroup" aria-label="Difficulty">
+        <input type="radio" id="easy" name="difficulty" value="easy" checked>
+        <label for="easy"><svg aria-hidden="true"><use href="#print"/></svg>Easy</label>
+        <input type="radio" id="hard" name="difficulty" value="hard">
+        <label for="hard"><svg aria-hidden="true"><use href="#print"/></svg>Hard</label>
+      </div>
+      <button id="begin"><svg><use href="#print"/></svg>Start adventure</button>
+    </div>
+  </section>
+  <audio id="music" loop preload="metadata" src="theme.mp3"></audio>
+  <button id="sound" aria-label="Sound" aria-pressed="true"><svg><use href="#musicIcon"/></svg><span>Sound on</span></button>
+
+  <section id="finale" hidden>
+    <canvas id="lights" width="750" height="1500" role="img" aria-label="Franky, Louie and Maria sit together on the pier, watching fireworks light up the boats."></canvas>
+    <div id="caption" class="bubble"></div>
+    <button id="pierNext" hidden><svg aria-hidden="true"><use href="#photoIcon"/></svg>Get the camera<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <div id="wish" hidden>
+      <p class="eyebrow">Stearns Wharf</p>
+      <div id="keepsake">
+        <div id="card">
+          <figure>
+            <img src="photo.webp" id="portrait" alt="Franky, Maria and Louie smiling under the fireworks">
+            <figcaption>Happy New Year <em>2027</em></figcaption>
+          </figure>
+          <canvas id="note" width="1200" height="1640" role="img" aria-hidden="true"></canvas>
+        </div>
+      </div>
+      <button id="flip" aria-controls="card" aria-pressed="false"><svg><use href="#envelope"/></svg><span>A note from Shahab &amp; Leo</span></button>
+      <div id="result"></div>
+    </div>
+    <div id="finishControls" hidden>
+      <button id="again">Play again</button>
+      <button id="dash">2:15 dash</button>
+      <button id="savePhoto"><svg><use href="#download"/></svg><span>Save photo</span></button>
+    </div>
+  </section>
+
+  <section id="street" inert aria-label="Santa Barbara">
+    <div id="sky"></div>
+    <div id="crossing" hidden><img src="palm.webp" alt=""><div id="destination"></div></div>
+    <div id="world">
+      <div id="level"></div>
+      <canvas id="team" aria-label="Louie jumping through Santa Barbara"></canvas>
+      <div id="speech" class="bubble" role="status"></div>
+    </div>
+    <div id="hint" class="patch"><svg><use href="#place"/></svg><span></span></div>
+    <div id="count" class="patch"><img src="gift.webp" alt="Gifts"><span id="score">0 / 5</span></div>
+    <div id="progress"><div></div></div>
+    <div id="timer" hidden></div>
+    <div id="life"></div>
+    <div id="points"><span id="pts">0 pts</span><span hidden id="mult"></span><div id="streak"></div></div>
+    <div id="stick" aria-label="Drag sideways to run or down to drop">
+      <svg><use href="#arrow"/></svg><div id="knob"></div><svg><use href="#arrow"/></svg>
+    </div>
+    <button id="paw" aria-label="Jump or double jump"><svg><use href="#print"/></svg></button>
+    <div id="help">Drag to run · Tap paw to jump</div>
+  </section>
+
+  <section id="comic" hidden aria-label="Story">
+    <header><div class="eyebrow">Christmas Eve</div><h2>The Missing Midnight</h2></header>
+    <div id="book">
+      <img id="panel" fetchpriority="high" src="page1.webp" alt="Santa drops five gifts over Santa Barbara.">
+      <svg id="dialogue" aria-hidden="true" viewBox="0 0 900 1350"></svg>
+      <canvas id="ink" width="672" height="1008" aria-hidden="true"></canvas>
+    </div>
+    <footer>
+      <button id="skip">Skip</button>
+      <span id="number"></span>
+      <button id="next"><span>Next</span><svg><use href="#arrow"/></svg></button>
+    </footer>
+  </section>
+</main>
+<script src="motion.js"></script>
+<script src="arena.js"></script>
+<script src="story.js"></script>
+<script src="show.js"></script>
+<script src="cat.js"></script>
+<script src="course.js"></script>
+<script src="comic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
